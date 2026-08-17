@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ea1818">
+  <meta name="application-name" content="MA7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MA7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <title>MA7 — Protótipo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="app">
+    <!-- INÍCIO -->
+    <section id="screen-start" class="screen active">
+      <div class="brandbar">
+        <img src="ma7-logo.jpg" class="logo" alt="MA7">
+        <span class="prototype">PROTÓTIPO</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">SUA JORNADA COMEÇA AQUI</p>
+        <h1>Preparado para<br><span>subir de nível?</span></h1>
+        <p class="lead">Explore o mapa e encare sua primeira missão com questões de provas do ENEM.</p>
+      </div>
+
+      <div class="mascot-zone">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <img src="ma7-mascot.jpg" class="mascot hero-mascot" alt="Mascote MA7">
+        <div class="float-card f1">🔥 <b>Missões</b></div>
+        <div class="float-card f2">+ XP</div>
+      </div>
+
+      <div class="quick-stats">
+        <div><b>4</b><small>fases</small></div>
+        <div><b>5</b><small>questões</small></div>
+        <div><b>1</b><small>fase ativa</small></div>
+      </div>
+
+      <button class="primary" id="start-btn">INICIAR <span>→</span></button>
+      <p class="tagline">MA7 — o jogo que te leva para a universidade.</p>
+    </section>
+
+    <!-- MAPA -->
+    <section id="screen-map" class="screen">
+      <header class="topbar">
+        <button class="icon-btn" data-go="start">←</button>
+        <b>Sua jornada</b>
+        <span class="resource">💎 320</span>
+      </header>
+
+      <div class="map-heading">
+        <div>
+          <p class="eyebrow">MISSÃO DIAGNÓSTICA</p>
+          <h2>Mapa da<br><span>sua jornada</span></h2>
+          <p>Comece pela Fase 1. As próximas fases serão desbloqueadas conforme sua evolução.</p>
+        </div>
+        <img src="ma7-mascot.jpg" class="map-mascot" alt="Mascote MA7">
+      </div>
+
+      <div class="journey">
+        <span class="cloud cloud1"></span>
+        <span class="cloud cloud2"></span>
+        <span class="tree t1">🌲</span>
+        <span class="tree t2">🌿</span>
+        <span class="tree t3">🌲</span>
+        <span class="bridge">🌉</span>
+        <span class="chest">🎁</span>
+        <span class="flag">🚩</span>
+
+        <svg class="journey-line" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M70 95 C150 70 185 145 245 165 C330 195 330 250 270 290 C190 343 93 320 85 390 C77 450 205 460 315 425"
+                fill="none" stroke="#ef9f9f" stroke-width="5" stroke-dasharray="9 11" stroke-linecap="round"/>
+        </svg>
+
+        <button class="phase p1" id="phase-1">
+          <span class="node playable">1</span>
+          <b>Fase 1</b>
+          <small>5 questões</small>
+          <em>JOGAR</em>
+        </button>
+
+        <button class="phase p2 locked" disabled>
+          <span class="node">🔒</span><b>Fase 2</b><small>Bloqueada</small>
+        </button>
+        <button class="phase p3 locked" disabled>
+          <span class="node">🔒</span><b>Fase 3</b><small>Bloqueada</small>
+        </button>
+        <button class="phase p4 locked" disabled>
+          <span class="node">🔒</span><b>Fase 4</b><small>Bloqueada</small>
+        </button>
+      </div>
+
+      <div class="tip">
+        <span>🎯</span>
+        <div><b>Seu primeiro desafio</b><small>Conclua a Fase 1 para revelar seu desempenho.</small></div>
+      </div>
+    </section>
+
+    <!-- CARREGAMENTO -->
+    <section id="screen-loading" class="screen loading-screen">
+      <img src="ma7-mascot.jpg" class="loading-mascot" alt="Mascote MA7">
+      <div class="loader"></div>
+      <h2>Preparando sua missão...</h2>
+      <p>Estamos sorteando 5 questões para você.</p>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen quiz-screen">
+      <header class="quiz-top">
+        <button class="icon-btn" data-go="map">←</button>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span>Fase 1</span><b id="question-count">1/5</b></div>
+          <div class="track"><div class="fill" id="quiz-progress"></div></div>
+        </div>
+        <span class="xp-chip">XP</span>
+      </header>
+
+      <div class="meta-row">
+        <span class="subject" id="subject">Área</span>
+        <span class="year" id="year">ENEM</span>
+      </div>
+
+      <article class="question-card">
+        <div class="question-top">
+          <span id="question-number">QUESTÃO 1</span>
+          <span class="focus-dot">●</span>
+        </div>
+
+        <div id="question-context" class="question-context"></div>
+        <div id="question-images" class="question-images"></div>
+        <div id="question-intro" class="question-intro"></div>
+        <div id="answer-error" class="answer-error hidden">Escolha uma alternativa para continuar.</div>
+        <div id="answers" class="answers"></div>
+
+        <button class="primary" id="next-btn">PRÓXIMA QUESTÃO <span>→</span></button>
+      </article>
+
+      <p class="api-note" id="api-note">Questões via API ENEM.dev.</p>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="screen-results" class="screen results-screen">
+      <div class="result-hero">
+        <div>
+          <p class="eyebrow">FASE 1 CONCLUÍDA</p>
+          <h2>Mandou<br><span>bem!</span></h2>
+        </div>
+        <img src="ma7-mascot.jpg" class="result-mascot" alt="Mascote MA7">
+      </div>
+
+      <div class="score-panel">
+        <div class="score-ring" id="score-ring">
+          <div><b id="score-percent">0%</b><small>desempenho</small></div>
+        </div>
+        <div class="score-text">
+          <small>Você acertou</small>
+          <b id="score-count">0 de 5</b>
+          <span id="xp-earned">+20 XP</span>
+        </div>
+      </div>
+
+      <div class="result-block">
+        <div class="block-title"><h3>Desempenho por área</h3><span id="result-source">ENEM</span></div>
+        <div id="chart" class="chart"></div>
+      </div>
+
+      <div class="result-block">
+        <div class="block-title"><h3>Resumo das questões</h3></div>
+        <div class="review" id="review"></div>
+      </div>
+
+      <div class="tip">
+        <span>🚀</span>
+        <div><b>Esse é só o começo.</b><small>O desempenho poderá personalizar as próximas fases do MA7.</small></div>
+      </div>
+
+      <button class="primary" id="back-home">VOLTAR AO MENU INICIAL <span>↩</span></button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
